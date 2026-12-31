@@ -213,3 +213,5 @@ If you find OnyxDiskInfo useful, you can support its development here.
 ## License
 
 GPL-3.0-or-later. Each copy and fork must keep this licence and publish its source. See [LICENSE](LICENSE) and [TERMS.md](TERMS.md).
+
+OnyxDiskInfo keeps its data on your computer and sends nothing. See [PRIVACY.md](PRIVACY.md).
