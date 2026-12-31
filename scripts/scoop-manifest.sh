@@ -21,13 +21,13 @@ ARM64="$(digest "$SUMS" "OnyxDiskInfo-${VERSION}-aarch64-pc-windows-msvc.zip")"
 
 # The address of a later release, for the autoupdate of Scoop. Scoop puts the
 # version where $version stands, and it hashes the file itself.
-LATER='https://github.com/Stiven-Gjekaj/OnyxDiskInfo/releases/download/v$version/OnyxDiskInfo-$version'
+LATER='https://github.com/ZeroWarnings/OnyxDiskInfo/releases/download/v$version/OnyxDiskInfo-$version'
 
 cat <<EOF2
 {
     "version": "${VERSION}",
     "description": "Reads the health of every disk, and tests, formats and erases it",
-    "homepage": "https://github.com/Stiven-Gjekaj/OnyxDiskInfo",
+    "homepage": "https://github.com/ZeroWarnings/OnyxDiskInfo",
     "license": "GPL-3.0-or-later",
     "notes": "Onyx reads most drives only from a shell that runs as Administrator. The app asks for it when it starts.",
     "architecture": {

@@ -29,7 +29,7 @@ cat <<FORMULA
 # from the SHA256SUMS of the release. Change the script, and not this file.
 class Onyxdiskinfo < Formula
   desc "Reads the health of every disk, and tests, formats and erases it"
-  homepage "https://github.com/Stiven-Gjekaj/OnyxDiskInfo"
+  homepage "https://github.com/ZeroWarnings/OnyxDiskInfo"
   version "${VERSION}"
   license "GPL-3.0-or-later"
 

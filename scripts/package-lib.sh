@@ -15,5 +15,5 @@ digest() {
 
 # The download address of the files of a release on GitHub.
 release_url() {
-    echo "https://github.com/Stiven-Gjekaj/OnyxDiskInfo/releases/download/v$1"
+    echo "https://github.com/ZeroWarnings/OnyxDiskInfo/releases/download/v$1"
 }

@@ -16,7 +16,7 @@ VERSION="${1:?$USAGE}"
 SUMS="${2:?$USAGE}"
 # The address keeps "#{version}" for Ruby. It goes into a variable first,
 # because the "}" in it would end a ${3:-...} of the shell.
-LATER='https://github.com/Stiven-Gjekaj/OnyxDiskInfo/releases/download/v#{version}'
+LATER='https://github.com/ZeroWarnings/OnyxDiskInfo/releases/download/v#{version}'
 BASE="${3:-$LATER}"
 
 FILE="OnyxDiskInfo-${VERSION}-macos-universal.zip"
@@ -32,7 +32,7 @@ cask "onyxdiskinfo" do
   url "${BASE}/OnyxDiskInfo-#{version}-macos-universal.zip"
   name "OnyxDiskInfo"
   desc "Reads the health of every disk, and tests, formats and erases it"
-  homepage "https://github.com/Stiven-Gjekaj/OnyxDiskInfo"
+  homepage "https://github.com/ZeroWarnings/OnyxDiskInfo"
 
   depends_on macos: ">= :big_sur"
 

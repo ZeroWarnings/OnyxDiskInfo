@@ -61,7 +61,7 @@ jobs:
         run: |
           set -euo pipefail
           eval "$(brew shellenv 2>/dev/null || /home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-          brew install stiven-gjekaj/tap/onyxdiskinfo
+          brew install zerowarnings/tap/onyxdiskinfo
           onyx --version | tee version.txt
           grep -qx "onyx ${VERSION}" version.txt
           onyx list
@@ -71,7 +71,7 @@ jobs:
           VERSION: ${{ inputs.version }}
         run: |
           set -euo pipefail
-          brew install --cask stiven-gjekaj/tap/onyxdiskinfo
+          brew install --cask zerowarnings/tap/onyxdiskinfo
           app=/Applications/OnyxDiskInfo.app
           # The check does not start the app: no paid certificate signs it,
           # so macOS can wait for a person before the first start. The
@@ -135,8 +135,8 @@ jobs:
           Invoke-RestMethod -Uri https://get.scoop.sh -OutFile install-scoop.ps1
           ./install-scoop.ps1 -RunAsAdmin
           $env:PATH = "$env:USERPROFILE\scoop\shims;$env:PATH"
-          scoop bucket add stiven-gjekaj https://github.com/Stiven-Gjekaj/scoop-bucket
-          scoop install stiven-gjekaj/onyxdiskinfo
+          scoop bucket add zerowarnings https://github.com/ZeroWarnings/scoop-bucket
+          scoop install zerowarnings/onyxdiskinfo
           $got = onyx --version
           if ($got -ne "onyx $env:VERSION") { throw "onyx --version says $got" }
           onyx list
