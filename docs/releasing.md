@@ -120,7 +120,12 @@ The checksum says that the file arrived whole:
 The attestation says that this file came out of this repository, from the
 commit that the tag names, through the release workflow:
 
-    gh attestation verify onyx-0.1.0-aarch64-apple-darwin --repo ZeroWarnings/OnyxDiskInfo
+    gh attestation verify onyx-<version>-aarch64-apple-darwin --repo ZeroWarnings/OnyxDiskInfo
+
+The releases up to 1.1.0 are from before the move of the repository to
+ZeroWarnings, and their attestation names the old owner:
+
+    gh attestation verify onyx-1.1.0-aarch64-apple-darwin --owner Stiven-Gjekaj --signer-repo Stiven-Gjekaj/OnyxDiskInfo
 
 | Asset | What it is |
 | --- | --- |
