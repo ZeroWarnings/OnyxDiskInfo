@@ -8,14 +8,14 @@
 
 _One tool, the same on Windows, on macOS, and on Linux._
 
-[![Downloads](https://img.shields.io/github/downloads/Stiven-Gjekaj/OnyxDiskInfo/total?style=for-the-badge&label=downloads&labelColor=09090b&color=e4e4e7&logo=github&logoColor=f4f4f5)](https://github.com/Stiven-Gjekaj/OnyxDiskInfo/releases)
+[![Downloads](https://img.shields.io/github/downloads/ZeroWarnings/OnyxDiskInfo/total?style=for-the-badge&label=downloads&labelColor=09090b&color=e4e4e7&logo=github&logoColor=f4f4f5)](https://github.com/ZeroWarnings/OnyxDiskInfo/releases)
 ![Rust](https://img.shields.io/badge/rust-09090b?style=for-the-badge&logo=rust&logoColor=f4f4f5)
 ![Slint](https://img.shields.io/badge/slint-27272a?style=for-the-badge&logo=slint&logoColor=f4f4f5)
 ![Windows](https://img.shields.io/badge/windows-3f3f46?style=for-the-badge&logo=windows&logoColor=f4f4f5)
 ![macOS](https://img.shields.io/badge/macos-71717a?style=for-the-badge&logo=apple&logoColor=f4f4f5)
 ![Linux](https://img.shields.io/badge/linux-a1a1aa?style=for-the-badge&logo=linux&logoColor=09090b)
 [![GPL-3.0 licence](https://img.shields.io/badge/gpl--3.0_licence-e4e4e7?style=for-the-badge&logoColor=09090b)](LICENSE)
-[![CI](https://img.shields.io/github/actions/workflow/status/Stiven-Gjekaj/OnyxDiskInfo/ci.yml?branch=main&style=for-the-badge&label=ci&labelColor=f4f4f5&color=f4f4f5)](https://github.com/Stiven-Gjekaj/OnyxDiskInfo/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/ZeroWarnings/OnyxDiskInfo/ci.yml?branch=main&style=for-the-badge&label=ci&labelColor=f4f4f5&color=f4f4f5)](https://github.com/ZeroWarnings/OnyxDiskInfo/actions/workflows/ci.yml)
 
 <p align="center">
   <a href="#overview"><b>Overview</b></a> |
@@ -149,7 +149,7 @@ drive. Onyx refuses a drive that says it cannot take the erase, before it
 asks you to confirm. An ATA erase sets the password `onyx` first. If it
 stops in the middle, the error names the `hdparm` command that takes the
 password off. Please report what each path does in an
-[issue](https://github.com/Stiven-Gjekaj/OnyxDiskInfo/issues).
+[issue](https://github.com/ZeroWarnings/OnyxDiskInfo/issues).
 
 ## Install
 
@@ -157,15 +157,15 @@ Homebrew, on macOS and on Linux. The first line installs the command line,
 and the second installs the app on macOS:
 
 ```bash
-brew install stiven-gjekaj/tap/onyxdiskinfo
-brew install --cask stiven-gjekaj/tap/onyxdiskinfo
+brew install zerowarnings/tap/onyxdiskinfo
+brew install --cask zerowarnings/tap/onyxdiskinfo
 ```
 
 Scoop, on Windows. It installs the command line and the app:
 
 ```powershell
-scoop bucket add stiven-gjekaj https://github.com/Stiven-Gjekaj/scoop-bucket
-scoop install stiven-gjekaj/onyxdiskinfo
+scoop bucket add zerowarnings https://github.com/ZeroWarnings/scoop-bucket
+scoop install zerowarnings/onyxdiskinfo
 ```
 
 winget, on Windows, after Microsoft accepts the package:
@@ -183,7 +183,7 @@ sudo dnf install ./onyxdiskinfo-<version>-1.x86_64.rpm
 ```
 
 Or download a file from the
-[releases](https://github.com/Stiven-Gjekaj/OnyxDiskInfo/releases).
+[releases](https://github.com/ZeroWarnings/OnyxDiskInfo/releases).
 [docs/releasing.md](docs/releasing.md) says what each file is, and how to
 check that it came from this repository.
 

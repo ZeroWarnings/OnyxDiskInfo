@@ -47,7 +47,7 @@ hand.
 ### Homebrew
 
 Write the formula of the command line and the cask of the app into the tap,
-[Stiven-Gjekaj/homebrew-tap](https://github.com/Stiven-Gjekaj/homebrew-tap),
+[ZeroWarnings/homebrew-tap](https://github.com/ZeroWarnings/homebrew-tap),
 and commit them there:
 
     scripts/homebrew-formula.sh 0.1.0 release/SHA256SUMS > ../homebrew-tap/Formula/onyxdiskinfo.rb
@@ -55,13 +55,13 @@ and commit them there:
 
 The formula and the cask have the same name, so the app takes `--cask`:
 
-    brew install stiven-gjekaj/tap/onyxdiskinfo
-    brew install --cask stiven-gjekaj/tap/onyxdiskinfo
+    brew install zerowarnings/tap/onyxdiskinfo
+    brew install --cask zerowarnings/tap/onyxdiskinfo
 
 ### Scoop
 
 Write the manifest into the bucket,
-[Stiven-Gjekaj/scoop-bucket](https://github.com/Stiven-Gjekaj/scoop-bucket),
+[ZeroWarnings/scoop-bucket](https://github.com/ZeroWarnings/scoop-bucket),
 and commit it there:
 
     scripts/scoop-manifest.sh 0.1.0 release/SHA256SUMS > ../scoop-bucket/bucket/onyxdiskinfo.json
@@ -120,7 +120,7 @@ The checksum says that the file arrived whole:
 The attestation says that this file came out of this repository, from the
 commit that the tag names, through the release workflow:
 
-    gh attestation verify onyx-0.1.0-aarch64-apple-darwin --repo Stiven-Gjekaj/OnyxDiskInfo
+    gh attestation verify onyx-0.1.0-aarch64-apple-darwin --repo ZeroWarnings/OnyxDiskInfo
 
 | Asset | What it is |
 | --- | --- |

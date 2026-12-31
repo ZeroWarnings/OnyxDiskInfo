@@ -22,7 +22,7 @@ There is no release to install yet, so most help today is about the plan.
 ## Ask a question or report a problem
 
 - Search the existing
-  [issues](https://github.com/Stiven-Gjekaj/OnyxDiskInfo/issues) first, in
+  [issues](https://github.com/ZeroWarnings/OnyxDiskInfo/issues) first, in
   case somebody has already asked.
 - If you found a bug, open a bug report.
 - If you want a feature, open a feature request.

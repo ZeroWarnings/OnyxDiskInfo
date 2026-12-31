@@ -96,5 +96,5 @@ Remove serial numbers from it first.
 
 A change to this policy is a commit to this file, so its full history is
 public. For a question, open an
-[issue](https://github.com/Stiven-Gjekaj/OnyxDiskInfo/issues).
+[issue](https://github.com/ZeroWarnings/OnyxDiskInfo/issues).
 For a private question, use the address in [SECURITY.md](SECURITY.md).
