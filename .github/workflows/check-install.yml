@@ -42,9 +42,16 @@ jobs:
           gh release download "v${VERSION}" --repo "${GITHUB_REPOSITORY}" --dir dist
           cd dist
           sha256sum --check SHA256SUMS
+          # The attestation of a release from before the move to ZeroWarnings
+          # names the old owner.
+          case "${VERSION}" in
+            0.1.0 | 0.2.0 | 1.0.0 | 1.1.0)
+              signer=(--owner Stiven-Gjekaj --signer-repo Stiven-Gjekaj/OnyxDiskInfo) ;;
+            *) signer=(--repo "${GITHUB_REPOSITORY}") ;;
+          esac
           for file in onyx-* OnyxDiskInfo-*; do
-            gh attestation verify "$file" --repo "${GITHUB_REPOSITORY}" > /dev/null
-            echo "$file: the attestation of ${GITHUB_REPOSITORY} holds"
+            gh attestation verify "$file" "${signer[@]}" > /dev/null
+            echo "$file: the attestation holds with ${signer[*]}"
           done
 
   homebrew:
