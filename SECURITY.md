@@ -6,8 +6,7 @@
 
 ## Supported versions
 
-OnyxDiskInfo has no release yet.
-When it has one, fixes go to the latest version on the default branch.
+Fixes go to the latest [release](https://github.com/ZeroWarnings/OnyxDiskInfo/releases/latest).
 Older versions are not maintained.
 
 ## Reporting a vulnerability
