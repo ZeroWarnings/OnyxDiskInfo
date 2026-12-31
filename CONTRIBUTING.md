@@ -4,6 +4,9 @@
 
 # Contributing to OnyxDiskInfo
 
+Read the [rules of the ZeroWarnings organization](https://github.com/ZeroWarnings/.github/blob/main/CONTRIBUTING.md) first.
+They apply to this repository too.
+
 Thanks for your interest in OnyxDiskInfo.
 It reads the health of every disk, and it tests, formats and erases a disk.
 It runs on Windows, on macOS, and on Linux.
