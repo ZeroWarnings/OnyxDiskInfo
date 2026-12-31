@@ -8,6 +8,7 @@
 
 _One tool, the same on Windows, on macOS, and on Linux._
 
+[![Downloads](https://img.shields.io/github/downloads/Stiven-Gjekaj/OnyxDiskInfo/total?style=for-the-badge&label=downloads&labelColor=09090b&color=e4e4e7&logo=github&logoColor=f4f4f5)](https://github.com/Stiven-Gjekaj/OnyxDiskInfo/releases)
 ![Rust](https://img.shields.io/badge/rust-09090b?style=for-the-badge&logo=rust&logoColor=f4f4f5)
 ![Slint](https://img.shields.io/badge/slint-27272a?style=for-the-badge&logo=slint&logoColor=f4f4f5)
 ![Windows](https://img.shields.io/badge/windows-3f3f46?style=for-the-badge&logo=windows&logoColor=f4f4f5)
