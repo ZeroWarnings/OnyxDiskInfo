@@ -6,6 +6,14 @@
 
 Every release is written here, newest first. A version is `MAJOR.MINOR.PATCH`.
 
+## Unreleased
+
+### Fixed
+
+- On Linux, a virtual disk of Hyper-V shows its full serial number, also
+  when the host gives a short number for the disk. `lsblk` shows the same
+  value.
+
 ## 1.1.0 - 2026-11-13
 
 ### Added
