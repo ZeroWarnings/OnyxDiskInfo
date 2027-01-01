@@ -172,15 +172,31 @@ pub fn identity(
     let at = |leaf: &str| attribute(fs, &format!("{BLOCK}/{name}/device/{leaf}"));
     // An SD card has no vendor and no model. It has a name instead.
     let model = at("model").or_else(|| at("name"));
-    let serial = at("serial")
-        .or_else(|| {
-            let page = fs
-                .read_bytes(&format!("{BLOCK}/{name}/device/vpd_pg80"))
-                .ok()?;
-            unit_serial_number(&page)
-        })
-        .or_else(|| at("wwid").and_then(|wwid| naa_name(&wwid)));
-    (at("vendor"), model, serial)
+    let vendor = at("vendor");
+    let page_serial = || {
+        let page = fs
+            .read_bytes(&format!("{BLOCK}/{name}/device/vpd_pg80"))
+            .ok()?;
+        unit_serial_number(&page)
+    };
+    let world_wide_name = || at("wwid").and_then(|wwid| naa_name(&wwid));
+    let serial = at("serial").or_else(|| {
+        if is_hyper_v_disk(vendor.as_deref(), model.as_deref()) {
+            world_wide_name().or_else(page_serial)
+        } else {
+            page_serial().or_else(world_wide_name)
+        }
+    });
+    (vendor, model, serial)
+}
+
+/// Whether the drive is a virtual disk of Hyper-V.
+///
+/// Some hosts give such a disk a page 0x80 that holds only a short number.
+/// Measured on a GitHub runner: the page holds `2`, and that number does not
+/// identify the disk. The NAA name does, and `lsblk` shows it.
+fn is_hyper_v_disk(vendor: Option<&str>, model: Option<&str>) -> bool {
+    vendor.map(str::trim) == Some("Msft") && model.map(str::trim) == Some("Virtual Disk")
 }
 
 /// The two files where the kernel shows the wear of an eMMC chip.
@@ -194,7 +210,7 @@ pub fn emmc_life(fs: &dyn SysfsSource, name: &str) -> (Option<String>, Option<St
 
 /// The world wide name of a drive with no serial number.
 ///
-/// A virtual disk of Hyper-V gives no page 0x80. udev then takes the NAA name
+/// A virtual disk of Hyper-V gives no useful page 0x80. udev then takes the NAA name
 /// from page 0x83, and `lsblk` shows that as the serial number. Onyx does the
 /// same, so the two tools agree. Measured on a GitHub runner: `wwid` holds
 /// `naa.60022480cd4a0237a912d189be467917`, and `lsblk` shows the part after
@@ -1264,6 +1280,30 @@ mod tests {
             .file("/sys/block/sda/device/wwid", "naa.5000c500a1b2c3d4\n");
         let (_, _, serial) = identity(&fs, "sda");
         assert_eq!(serial.as_deref(), Some("PAGE"));
+    }
+
+    #[test]
+    fn a_hyper_v_disk_takes_its_naa_name_and_not_the_number_in_the_page() {
+        let fs = MapSysfs::new()
+            .file("/sys/block/sda/device/vendor", "Msft    \n")
+            .file("/sys/block/sda/device/model", "Virtual Disk    \n")
+            .bytes("/sys/block/sda/device/vpd_pg80", b"\x00\x80\x00\x012")
+            .file(
+                "/sys/block/sda/device/wwid",
+                "naa.6002248082e04d2090e1c09234e93f8c\n",
+            );
+        let (_, _, serial) = identity(&fs, "sda");
+        assert_eq!(serial.as_deref(), Some("6002248082e04d2090e1c09234e93f8c"));
+    }
+
+    #[test]
+    fn a_hyper_v_disk_with_no_naa_name_gives_the_number_in_the_page() {
+        let fs = MapSysfs::new()
+            .file("/sys/block/sda/device/vendor", "Msft    \n")
+            .file("/sys/block/sda/device/model", "Virtual Disk    \n")
+            .bytes("/sys/block/sda/device/vpd_pg80", b"\x00\x80\x00\x012");
+        let (_, _, serial) = identity(&fs, "sda");
+        assert_eq!(serial.as_deref(), Some("2"));
     }
 
     #[test]
